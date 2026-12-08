@@ -47,7 +47,7 @@
     var qty = qtyOf(d.id);
     return '<article class="card" data-id="' + d.id + '">' +
       (qty ? '<span class="card__qty">' + qty + '</span>' : "") +
-      '<div class="card__media"><img src="img/' + d.img + '.webp" alt="' + d.name + '" width="700" height="525" loading="lazy" decoding="async"></div>' +
+      '<div class="card__media"><img src="img/' + d.img + '-400.webp" srcset="img/' + d.img + '-400.webp 400w, img/' + d.img + '.webp 700w" sizes="(min-width:760px) 350px, 110px" alt="' + d.name + '" width="700" height="525" loading="lazy" decoding="async"></div>' +
       '<div class="card__body">' +
         '<h3 class="card__name">' + d.name + '</h3>' +
         '<p class="card__desc">' + d.desc + '</p>' +
@@ -138,6 +138,8 @@
     dishId = id;
     dishQty = qtyOf(id) || 1;
     $("#dishImg").src = "img/" + d.img + ".webp";
+    $("#dishImg").srcset = "img/" + d.img + "-400.webp 400w, img/" + d.img + ".webp 700w";
+    $("#dishImg").sizes = "(min-width:760px) 520px, 100vw";
     $("#dishImg").alt = d.name;
     $("#dishName").textContent = d.name;
     $("#dishDesc").textContent = d.desc;
@@ -217,7 +219,7 @@
       var d = byId[l.id];
       if (!d) return "";
       return '<div class="cart-item" data-id="' + d.id + '">' +
-        '<img src="img/' + d.img + '.webp" alt="" width="54" height="54" loading="lazy">' +
+        '<img src="img/' + d.img + '-400.webp" alt="" width="54" height="54" loading="lazy">' +
         '<div class="cart-item__main">' +
           '<div class="cart-item__name">' + d.name + '</div>' +
           '<div class="cart-item__meta">' + d.price + ' ' + MENU.restaurant.currency + ' للطبق</div>' +
@@ -413,7 +415,9 @@
       if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
       navigator.serviceWorker.controller.postMessage({
         type: "warm",
-        urls: MENU.dishes.map(function (d) { return "img/" + d.img + ".webp"; })
+        urls: [].concat.apply([], MENU.dishes.map(function (d) {
+          return ["img/" + d.img + ".webp", "img/" + d.img + "-400.webp"];
+        }))
       });
     }, 2500);
   });

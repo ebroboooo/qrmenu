@@ -1,5 +1,5 @@
 /* service worker: المنيو بيشتغل من الكاش لو النت ضعيف أو قطع */
-var CACHE = "qrmenu-v1";
+var CACHE = "qrmenu-v2";
 var CORE = [
   "./",
   "index.html",
