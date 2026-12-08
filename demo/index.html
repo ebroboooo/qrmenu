@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم وكشري أبو طارق — المنيو</title>
+<meta name="description" content="منيو مطعم وكشري أبو طارق: كشري، مشويات، أكل بيتي وحلويات. امسح الكود، شوف المنيو بالصور والأسعار، وابعت طلبك على واتساب.">
+<meta name="theme-color" content="#fbf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon.svg">
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="menu.css">
+<script>
+  // الوضع الليلي قبل أول رسم للصفحة، عشان مفيش وميض
+  try {
+    var t = localStorage.getItem("qrmenu.theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#menu">روح للمنيو</a>
+
+<header class="top" id="top">
+  <div class="top__bar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16M6 10a6 6 0 0 1 12 0M5 14h14M7 18h10"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong>أبو طارق</strong>
+        <small>كشري ومشويات · وسط البلد</small>
+      </span>
+    </div>
+    <div class="top__actions">
+      <span class="pill" id="tablePill" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M6 9v10M18 9v10M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span>ترابيزة <b id="tableNo">—</b></span>
+      </span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على طبق: كشري، كباب، كنافة" aria-label="بحث في المنيو">
+    <button class="search__clear" id="qClear" type="button" aria-label="مسح البحث" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <nav class="cats" id="cats" aria-label="أقسام المنيو"></nav>
+</header>
+
+<main class="wrap" id="menu">
+  <div class="results-head" id="resultsHead" hidden>
+    <h2>نتايج البحث</h2>
+    <button type="button" id="clearSearch" class="linkish">امسح البحث</button>
+  </div>
+  <div id="sections"></div>
+  <div class="empty" id="empty" hidden>
+    <p><b>مفيش طبق بالاسم ده.</b></p>
+    <p>جرّب كلمة تانية زي «كشري» أو «كنافة».</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__demo">
+      <b>ده منيو تجريبي.</b> الأصناف والأسعار والصور على سبيل المثال، ومش بتاعة مطعم حقيقي.
+      الطلب بيتبعت لواتساب صاحب الخدمة للتجربة بس.
+    </p>
+    <p class="foot__hours" id="footHours"></p>
+    <details class="credits">
+      <summary>مصادر صور الأطباق</summary>
+      <ul id="creditList"></ul>
+    </details>
+    <p class="foot__by">
+      <a href="../">صفحة الخدمة</a> ·
+      <a href="https://wa.me/201501605174" rel="noopener">واتساب</a> ·
+      تصميم وتنفيذ: إبرام شريف
+    </p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartBar" hidden>
+  <button type="button" class="cartbar__btn" id="cartOpen">
+    <span class="cartbar__count" id="cartCount">0</span>
+    <span class="cartbar__label">اعرض الطلب</span>
+    <span class="cartbar__total" id="cartTotal">0 ج.م</span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- شيت الطبق -->
+<section class="sheet sheet--dish" id="dishSheet" hidden role="dialog" aria-modal="true" aria-labelledby="dishName">
+  <button class="sheet__close" type="button" data-close aria-label="إغلاق">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="dish-hero"><img id="dishImg" alt="" width="700" height="525"></div>
+  <div class="dish-body">
+    <h2 id="dishName"></h2>
+    <p id="dishDesc"></p>
+    <div class="dish-row">
+      <div class="dish-price"><b id="dishPrice"></b><span id="dishUnit">ج.م</span></div>
+      <div class="stepper" id="dishStepper">
+        <button type="button" data-step="-1" aria-label="تقليل الكمية">−</button>
+        <output id="dishQty">1</output>
+        <button type="button" data-step="1" aria-label="زيادة الكمية">+</button>
+      </div>
+    </div>
+    <button class="btn btn--primary btn--block" id="dishAdd" type="button">ضيف للطلب</button>
+  </div>
+</section>
+
+<!-- شيت السلة -->
+<section class="sheet sheet--cart" id="cartSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet__head">
+    <h2 id="cartTitle">طلبك</h2>
+    <button class="sheet__close sheet__close--inline" type="button" data-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot" id="cartFoot">
+    <label class="field">
+      <span>رقم الترابيزة</span>
+      <input id="tableInput" type="text" inputmode="numeric" maxlength="3" placeholder="مثلاً 7">
+    </label>
+    <label class="field">
+      <span>ملاحظة على الطلب (اختياري)</span>
+      <input id="noteInput" type="text" maxlength="80" placeholder="مثلاً: بدون بصل">
+    </label>
+    <div class="cart-total">
+      <span>الإجمالي</span>
+      <b id="cartSum">0 ج.م</b>
+    </div>
+    <a class="btn btn--wa btn--block" id="waSend" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.9-.2-3.6-1.6-1.6-1.3-2.4-3-2.5-3.4-.2-.5 0-1.4.5-1.8.2-.2.5-.3.7-.3h.5c.2 0 .3.1.5.5l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.3.5.6.9 1 1.2.4.3.8.5 1 .5.2.1.3 0 .5-.2l.5-.6c.2-.2.3-.2.5-.1l1.6.7c.3.1.4.2.4.3 0 .2 0 .9-.1 1.1z"/></svg>
+      ابعت الطلب على واتساب
+    </a>
+    <p class="cart-hint">الطلب بيتبعت على واتساب المطعم، وبيراجع معاك قبل التحضير.</p>
+    <button class="linkish linkish--danger" type="button" id="cartClear">امسح الطلب كله</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="menu.js" defer></script>
+</body>
+</html>
